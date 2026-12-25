@@ -69,6 +69,15 @@ class MobileControls extends FlxSpriteGroup {
 		}
 	}
 
+	function addAllButtons(adding:Bool = true, button:String, dPad:String)
+	{
+        if(adding == false) return;
+		addButton(button);
+		addButtonCamera();
+		addDPad(dPad);
+		addDPadCamera();
+	}
+
 	public function addJoyStickCamera() {
 		var cam:FlxCamera = new FlxCamera();
 		cam.bgColor.alpha = 0;
