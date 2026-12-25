@@ -69,14 +69,7 @@ class MobileControls extends FlxSpriteGroup {
 		}
 	}
 
-	function addAllButtons(adding:Bool = true, button:String, dPad:String)
-	{
-        if(adding == false) return;
-		addButton(button);
-		addButtonCamera();
-		addDPad(dPad);
-		addDPadCamera();
-	}
+	
 
 	public function addJoyStickCamera() {
 		var cam:FlxCamera = new FlxCamera();
@@ -89,6 +82,15 @@ class MobileControls extends FlxSpriteGroup {
 		}
 	}
 
+	public function addAllButtons(button:String, dPad:String, adding:Bool = true):Void
+    {
+	    if (!adding) return;
+	    addButton(button);
+	    addButtonCamera();
+	    addDPad(dPad);
+	    addDPadCamera();
+    }
+	
 	public function addHitboxCamera() {
 		var cam:FlxCamera = new FlxCamera();
 		cam.bgColor.alpha = 0;
