@@ -47,6 +47,13 @@ jobs:
         run: |
           haxe -cp commandline -D analyzer-optimize --run Main setup -s
 
+      - name: Update Lime submodules
+        run: |
+          cd "$(haxelib libpath lime)"
+          git submodule sync --recursive
+          git submodule update --init --recursive
+          git log -1 --oneline
+
       - name: Rebuild Lime
         run: |
           sudo apt-get update
